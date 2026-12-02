@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Copperleaf Landscaping — Landscape Design &amp; Lawn Care in Boise, ID</title>
+<meta name="description" content="Copperleaf Landscaping designs, builds, and maintains beautiful yards across Boise, ID — landscape design, weekly lawn care, garden beds, patios, and seasonal cleanups.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f7f9f2;--card:#ffffff;--ink:#1e2b1f;--muted:#5f6f60;--line:#dfe6d8;--accent:#2f6b3a;--accent-dark:#224f2b;--leaf:#7fb069;--gold:#c98a2e;--dark:#1e2b1f}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  header{position:sticky;top:0;z-index:50;background:rgba(247,249,242,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:16px;flex-wrap:wrap}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:800}
+  .logo svg{width:42px;height:42px;flex-shrink:0}
+  .nav-links{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+  .nav-links a{color:var(--muted);text-decoration:none;font-weight:500;font-size:.95rem}
+  .nav-links a:hover{color:var(--ink)}
+  .btn{display:inline-block;background:var(--accent);color:#fff;font-weight:700;text-decoration:none;padding:12px 26px;border-radius:6px;transition:.2s;border:2px solid var(--accent)}
+  .btn:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+  .btn-outline{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+  .btn-outline:hover{background:var(--ink);color:#fff}
+  .btn-sm{padding:9px 20px;font-size:.9rem}
+  .hero{position:relative;border-radius:16px;overflow:hidden;margin:32px 0 56px;min-height:480px;display:flex;align-items:flex-end}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,35,22,.85),rgba(20,35,22,.15) 60%)}
+  .hero-content{position:relative;z-index:1;padding:48px;color:#fff;max-width:640px}
+  .hero-content .tag{display:inline-block;background:var(--leaf);color:#1e2b1f;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:6px 14px;border-radius:4px;margin-bottom:16px}
+  .hero-content h1{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.05;margin-bottom:14px}
+  .hero-content p{font-size:1.05rem;opacity:.94;margin-bottom:24px}
+  .hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+  .hero-btns .btn-outline{color:#fff;border-color:#fff}
+  .hero-btns .btn-outline:hover{background:#fff;color:var(--ink)}
+  section{margin-bottom:64px}
+  .section-head{text-align:center;max-width:620px;margin:0 auto 36px}
+  .section-head .eyebrow{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+  .section-head h2{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3.5vw,2.2rem);line-height:1.15;margin-bottom:10px}
+  .section-head p{color:var(--muted)}
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  .about img{width:100%;border-radius:12px;object-fit:cover;height:340px}
+  .about h2{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,3vw,2rem);line-height:1.15;margin-bottom:14px}
+  .about p{color:var(--muted);margin-bottom:12px}
+  .about .facts{display:flex;gap:28px;margin-top:20px;flex-wrap:wrap}
+  .about .fact b{display:block;font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--accent)}
+  .about .fact span{font-size:.88rem;color:var(--muted)}
+  .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .menu-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px}
+  .menu-card h3{font-family:'Playfair Display',serif;font-size:1.2rem;margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid var(--accent)}
+  .dish{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}
+  .dish:last-child{border-bottom:none}
+  .dish .name{font-weight:600;font-size:.95rem}
+  .dish .desc{font-size:.85rem;color:var(--muted)}
+  .dish .price{font-weight:700;color:var(--accent);white-space:nowrap}
+  .team{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .member{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px;text-align:center}
+  .member .initials{width:72px;height:72px;border-radius:50%;background:var(--accent);color:#fff;font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+  .member h3{font-family:'Playfair Display',serif;font-size:1.15rem;margin-bottom:4px}
+  .member .role{font-size:.88rem;color:var(--accent);font-weight:600;margin-bottom:8px}
+  .member p{font-size:.92rem;color:var(--muted)}
+  .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .review{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px}
+  .review .stars{color:var(--gold);font-size:1.1rem;letter-spacing:2px;margin-bottom:10px}
+  .review p{font-size:.95rem;color:var(--muted);margin-bottom:14px}
+  .review .who{font-weight:700;font-size:.9rem}
+  .review .who span{display:block;font-weight:400;color:var(--muted);font-size:.85rem}
+  .visit{background:var(--dark);color:#eef3e8;border-radius:16px;padding:48px 32px;display:grid;grid-template-columns:1fr 1fr;gap:32px}
+  .visit h2{font-family:'Playfair Display',serif;font-size:1.6rem;margin-bottom:14px}
+  .visit p{opacity:.88;margin-bottom:8px}
+  .visit a{color:#a8d08d;font-weight:600}
+  .visit .hours{width:100%;border-collapse:collapse}
+  .visit .hours td{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:.95rem}
+  .visit .hours td:last-child{text-align:right}
+  .cta{text-align:center}
+  .cta .btn{font-size:1.05rem;padding:15px 36px}
+  footer{border-top:1px solid var(--line);padding:28px 0 40px;text-align:center;font-size:.9rem;color:var(--muted)}
+  footer a{color:var(--ink);font-weight:600}
+  @media (max-width:860px){
+    .about,.visit{grid-template-columns:1fr}
+    .menu-grid,.reviews,.team{grid-template-columns:1fr;max-width:520px;margin:0 auto}
+    .hero{min-height:380px}
+    .hero-content{padding:32px 24px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#2f6b3a"/><path d="M24 38V20" stroke="#f7f9f2" stroke-width="2.5" stroke-linecap="round"/><path d="M24 22c-5 0-9-3-10-8 5-1 9 1 10 5 1-4 5-6 10-5-1 5-5 8-10 8z" fill="#7fb069"/><path d="M24 30c-4 0-7-2-8-6 4-1 7 1 8 3 1-2 4-4 8-3-1 4-4 6-8 6z" fill="#c98a2e"/></svg>
+      Copperleaf Landscaping
+    </a>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#team">Our Crew</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#visit">Visit</a>
+      <a class="btn btn-sm" href="tel:+12085550173">Call (208) 555-0173</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <img src="https://images.unsplash.com/photo-1598902108854-10e335adac99?q=80&w=2000&auto=format&fit=crop" alt="A manicured garden designed and maintained by Copperleaf Landscaping">
+    <div class="hero-content">
+      <span class="tag">Landscape design · Boise</span>
+      <h1>Yards Boise is proud to come home to.</h1>
+      <p>A full-service landscaping crew serving the Treasure Valley — thoughtful design, careful planting, and weekly care that keeps your yard looking its best in every season.</p>
+      <div class="hero-btns">
+        <a class="btn" href="#services">See services &amp; prices</a>
+        <a class="btn btn-outline" href="tel:+12085550173">Get a free estimate</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="about" id="about">
+    <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?q=80&w=1600&auto=format&fit=crop" alt="Fresh garden beds planted by the Copperleaf Landscaping crew">
+    <div>
+      <h2>Designed for Idaho. Built to last.</h2>
+      <p>We started Copperleaf with one truck, two mowers, and a belief that a yard should fit the way you actually live in it. Twelve years later, we design and care for more than 300 properties across Boise, Meridian, and Eagle.</p>
+      <p>Every project starts with a walk-through and a plain-English estimate — no surprise charges, no jargon, and plants chosen for Idaho's high desert climate, not just for the nursery tag.</p>
+      <div class="facts">
+        <div class="fact"><b>4.9 ★</b><span>410+ customer reviews</span></div>
+        <div class="fact"><b>300+</b><span>Yards cared for weekly</span></div>
+        <div class="fact"><b>2014</b><span>Serving Boise since</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="section-head">
+      <span class="eyebrow">Services &amp; Prices</span>
+      <h2>Everything your yard needs, one crew</h2>
+      <p>Clear, upfront pricing on every service. Free estimates on design and installation — call or stop by and we will walk your yard with you.</p>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <h3>Lawn Care</h3>
+        <div class="dish"><div><div class="name">Weekly Mow &amp; Edge</div><div class="desc">Mowing, edging, and blow-off</div></div><div class="price">$45/visit</div></div>
+        <div class="dish"><div><div class="name">Seasonal Fertilizing</div><div class="desc">Four treatments a year, timed for Idaho</div></div><div class="price">$65/visit</div></div>
+        <div class="dish"><div><div class="name">Aeration &amp; Overseeding</div><div class="desc">Core aeration plus premium seed blend</div></div><div class="price">from $180</div></div>
+        <div class="dish"><div><div class="name">Sprinkler Start-Up &amp; Winterizing</div><div class="desc">Spring start-up, fall blow-out</div></div><div class="price">$95</div></div>
+      </div>
+      <div class="menu-card">
+        <h3>Design &amp; Planting</h3>
+        <div class="dish"><div><div class="name">Landscape Design Plan</div><div class="desc">Scaled plan, plant list, and estimate</div></div><div class="price">from $350</div></div>
+        <div class="dish"><div><div class="name">Garden Beds &amp; Planting</div><div class="desc">Beds, shrubs, perennials, mulch</div></div><div class="price">from $850</div></div>
+        <div class="dish"><div><div class="name">Tree &amp; Shrub Planting</div><div class="desc">Delivery, planting, and first-year care</div></div><div class="price">from $220</div></div>
+        <div class="dish"><div><div class="name">Drought-Smart Xeriscape</div><div class="desc">Low-water design that still looks lush</div></div><div class="price">from $1,900</div></div>
+      </div>
+      <div class="menu-card">
+        <h3>Outdoor Living</h3>
+        <div class="dish"><div><div class="name">Paver Patio</div><div class="desc">Design, base, pavers, and sealing</div></div><div class="price">from $2,400</div></div>
+        <div class="dish"><div><div class="name">Walkways &amp; Steps</div><div class="desc">Stone, paver, or gravel paths</div></div><div class="price">from $950</div></div>
+        <div class="dish"><div><div class="name">Retaining Walls</div><div class="desc">Block or natural stone, built to grade</div></div><div class="price">from $1,600</div></div>
+        <div class="dish"><div><div class="name">Spring &amp; Fall Cleanup</div><div class="desc">Leaf removal, bed refresh, pruning</div></div><div class="price">from $240</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="team">
+    <div class="section-head">
+      <span class="eyebrow">Meet the Crew</span>
+      <h2>The people who show up on time</h2>
+      <p>Our crews are full-time, uniformed, and background-checked — the same faces on your yard every week, not a rotating cast.</p>
+    </div>
+    <div class="team">
+      <div class="member">
+        <div class="initials">DH</div>
+        <h3>Daniel Hart</h3>
+        <div class="role">Owner · Landscape Designer</div>
+        <p>Founded Copperleaf in 2014. Designs every project himself and still walks each new yard before a single shovel hits the ground.</p>
+      </div>
+      <div class="member">
+        <div class="initials">MG</div>
+        <h3>Maya Greene</h3>
+        <div class="role">Horticulturist</div>
+        <p>Chooses every plant for Idaho's climate and soil. If it won't thrive in the Treasure Valley, it doesn't go in your yard.</p>
+      </div>
+      <div class="member">
+        <div class="initials">CR</div>
+        <h3>Caleb Ruiz</h3>
+        <div class="role">Crew Lead</div>
+        <p>Runs our weekly maintenance crews. Twelve years of mowing, edging, and making sure the gate is latched on the way out.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="section-head">
+      <span class="eyebrow">Customer Reviews</span>
+      <h2>Boise keeps us busy</h2>
+      <p>4.9 out of 5 from more than 410 neighbors across the Treasure Valley.</p>
+    </div>
+    <div class="reviews">
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p>"Copperleaf turned our weedy backyard into the place we spend every evening. The design was exactly what we asked for, and the crew left the yard cleaner than they found it."</p>
+        <div class="who">Sarah W.<span>Boise · Google review</span></div>
+      </div>
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p>"Same crew every week, same great cut, and they text before they come. Our lawn has never looked this good — the neighbors keep asking who does it."</p>
+        <div class="who">Tom &amp; Alicia R.<span>Meridian · Google review</span></div>
+      </div>
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p>"They rebuilt our front beds with native plants and a drip system, and our water bill actually went down. Honest pricing, no upsell, just good work."</p>
+        <div class="who">Karen D.<span>Eagle · Google review</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div>
+      <h2>Come by the yard</h2>
+      <p>3712 West State Street<br>Boise, ID 83703</p>
+      <p><a href="tel:+12085550173">(208) 555-0173</a></p>
+      <p>Free estimates on every design and installation job. Call ahead and we will walk your yard with you — usually within two business days.</p>
+    </div>
+    <div>
+      <table class="hours">
+        <tr><td>Monday – Friday</td><td>7:00 AM – 5:00 PM</td></tr>
+        <tr><td>Saturday</td><td>8:00 AM – 2:00 PM</td></tr>
+        <tr><td>Sunday</td><td>Closed</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="cta">
+    <a class="btn" href="tel:+12085550173">Get a free estimate — (208) 555-0173</a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 Copperleaf Landscaping · Boise, ID</p>
+    <p>Website designed &amp; built by <a href="https://weblodge.agency" target="_blank" rel="noopener">Weblodge Agency</a></p>
+  </div>
+</footer>
+</body>
+</html>
